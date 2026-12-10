@@ -1,0 +1,270 @@
+
+/* NAVBAR PROFILE MENU */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.profile-menu {
+  position: relative;
+}
+
+.profile-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #d9e3d5;
+  border-radius: 50%;
+  background: #f5f8f1;
+  color: #285b32;
+  font-size: 21px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 255px;
+  background: #ffffff;
+  border: 1px solid #e3e8df;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  padding: 10px;
+  z-index: 2000;
+}
+
+.profile-dropdown-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+
+.profile-dropdown-header strong {
+  color: #285b32;
+  font-size: 15px;
+}
+
+.profile-dropdown-header span {
+  color: #777;
+  font-size: 12px;
+}
+
+.profile-dropdown button {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 11px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.profile-dropdown button:hover {
+  background: #f1f5ed;
+}
+
+.profile-dropdown-divider {
+  height: 1px;
+  background: #e8e8e8;
+  margin: 7px 0;
+}
+
+.profile-dropdown .profile-logout {
+  color: #285b32;
+  font-weight: 600;
+}
+
+.profile-dropdown .profile-delete {
+  color: #c0392b;
+}
+
+/* ACCOUNT PAGES */
+
+.account-page {
+  min-height: 70vh;
+  padding: 55px 20px 80px;
+  background: #faf8f0;
+}
+
+.account-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.account-heading > p {
+  color: #285b32;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.account-heading h1 {
+  color: #285b32;
+  font-size: 34px;
+  margin: 0 0 10px;
+}
+
+.account-heading span {
+  color: #777;
+  font-size: 15px;
+}
+
+.account-card {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto 22px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e7e9e1;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+}
+
+.account-card h2 {
+  color: #285b32;
+  font-size: 21px;
+  margin: 0 0 22px;
+}
+
+.account-card h3 {
+  color: #285b32;
+  margin: 0 0 10px;
+}
+
+.account-card label {
+  display: block;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 7px;
+}
+
+.account-card input,
+.account-card textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d9ded5;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  background: #ffffff;
+}
+
+.account-card textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.account-card input:focus,
+.account-card textarea:focus {
+  border-color: #285b32;
+}
+
+.account-primary-button,
+.account-secondary-button,
+.account-danger-button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.account-primary-button {
+  width: 100%;
+  background: #285b32;
+  color: #ffffff;
+}
+
+.account-primary-button:hover {
+  background: #1e4626;
+}
+
+.account-secondary-button {
+  background: #edf1e9;
+  color: #285b32;
+  margin-right: 10px;
+}
+
+.account-danger-button {
+  background: #c0392b;
+  color: #ffffff;
+}
+
+.account-danger-button:hover {
+  background: #a93226;
+}
+
+.account-success {
+  color: #285b32;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+.saved-addresses {
+  max-width: 620px;
+  margin: 35px auto 0;
+}
+
+.saved-addresses > h2 {
+  color: #285b32;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.saved-address-card p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 5px 0;
+}
+
+.address-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.delete-account-card p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 550px) {
+  .navbar-actions {
+    gap: 10px;
+  }
+
+  .profile-dropdown {
+    right: 0;
+    width: 235px;
+  }
+
+  .account-page {
+    padding: 35px 14px 55px;
+  }
+
+  .account-heading h1 {
+    font-size: 28px;
+  }
+
+  .account-card {
+    padding: 22px 18px;
+  }
+}

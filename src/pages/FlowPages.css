@@ -1,0 +1,309 @@
+/* ROLE SELECTION PAGE */
+
+.role-selection-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #f5f3e9, #e8eddf);
+}
+
+.role-selection-card {
+  width: 100%;
+  max-width: 850px;
+  padding: 50px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 15px 45px rgba(40, 60, 30, 0.12);
+  text-align: center;
+}
+
+.role-brand,
+.auth-brand {
+  color: #668044;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 14px;
+}
+
+.role-selection-card h1 {
+  color: #263b20;
+  font-size: 38px;
+  margin: 0 0 12px;
+}
+
+.role-subtitle {
+  color: #777;
+  margin-bottom: 35px;
+}
+
+.role-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.role-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 22px;
+  border: 1px solid #e2e8d9;
+  border-radius: 18px;
+  background: #fbfcf8;
+  cursor: pointer;
+  transition: 0.25s ease;
+  color: #304329;
+}
+
+.role-option:hover {
+  transform: translateY(-6px);
+  border-color: #829b61;
+  box-shadow: 0 12px 25px rgba(54, 79, 37, 0.12);
+}
+
+.role-icon {
+  font-size: 36px;
+  margin-bottom: 16px;
+}
+
+.role-option-title {
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.role-option-description {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 45px;
+}
+
+.role-continue {
+  margin-top: 22px;
+  color: #607c3e;
+  font-weight: 700;
+}
+
+
+/* LOGIN PAGES */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  background: linear-gradient(135deg, #f5f3e9, #e8eddf);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 38px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 15px 45px rgba(40, 60, 30, 0.12);
+}
+
+.auth-back-button {
+  border: none;
+  background: transparent;
+  color: #668044;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 28px;
+}
+
+.auth-card h1 {
+  color: #263b20;
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.auth-subtitle {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-card label {
+  color: #3d4b35;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dce3d4;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+}
+
+.auth-card input:focus {
+  border-color: #829b61;
+  box-shadow: 0 0 0 3px rgba(130, 155, 97, 0.13);
+}
+
+.auth-submit-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 9px;
+  background: #607c3e;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.auth-submit-button:hover {
+  background: #49642e;
+}
+
+.auth-footer {
+  margin-top: 25px;
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+}
+
+.auth-footer button {
+  border: none;
+  background: transparent;
+  color: #607c3e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-auth-card {
+  border-top: 5px solid #607c3e;
+}
+
+
+/* BILLING DETAILS PAGE */
+
+.billing-form-enhanced {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.billing-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.billing-field label {
+  color: #35452d;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.billing-field input,
+.billing-field select,
+.billing-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #dce3d4;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #35452d;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.billing-field input:focus,
+.billing-field select:focus,
+.billing-field textarea:focus {
+  border-color: #829b61;
+  box-shadow: 0 0 0 3px rgba(130, 155, 97, 0.13);
+}
+
+.billing-field select {
+  cursor: pointer;
+}
+
+.billing-field select:disabled {
+  background: #f1f2ed;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.billing-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.full-width-field {
+  grid-column: 1 / -1;
+}
+
+.other-city-input {
+  margin-top: 5px;
+}
+
+.billing-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #f2f5ec;
+  color: #35452d;
+}
+
+.billing-total strong {
+  color: #526f35;
+  font-size: 22px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+  .role-selection-card {
+    padding: 35px 22px;
+  }
+
+  .role-selection-card h1 {
+    font-size: 30px;
+  }
+
+  .role-options {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .billing-form-enhanced {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width-field {
+    grid-column: auto;
+  }
+}
