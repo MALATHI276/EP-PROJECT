@@ -6,7 +6,7 @@ function NotFound({
 }) {
   return (
     <section className="site-page-heading not-found-page">
-      <p>VANA SATVIK</p>
+      <p>VANA SATTVIK</p>
       <h1>{title}</h1>
       <span>{message}</span>
       <div className="site-cta-actions">

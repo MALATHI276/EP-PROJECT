@@ -82,7 +82,7 @@ function Addresses({ addresses = [], onSave, onDelete }) {
   return (
     <section className="account-page">
       <div className="account-heading">
-        <p>VANA SATVIK</p>
+        <p>VANA SATTVIK</p>
         <h1>My Addresses</h1>
         <span>Manage your delivery addresses.</span>
       </div>

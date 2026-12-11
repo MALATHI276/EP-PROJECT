@@ -29,7 +29,7 @@ function ProductDetails({ product, onAddToCart }) {
       <div className="details-content">
 
         <p className="details-label">
-          VANA SATVIK COLLECTION
+          VANA SATTVIK COLLECTION
         </p>
 
         <h1>{product.name}</h1>

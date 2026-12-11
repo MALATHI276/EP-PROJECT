@@ -53,7 +53,7 @@ function Contact({ onSend }) {
       <section className="site-page-heading">
         <p>GET IN TOUCH</p>
         <h1>Contact Us</h1>
-        <span>Have a question about Vana Satvik? We'd love to hear from you.</span>
+        <span>Have a question about Vana Sattvik? We'd love to hear from you.</span>
       </section>
 
       <section className="contact-page">
@@ -62,7 +62,7 @@ function Contact({ onSend }) {
           <div className="contact-details">
             <div className="contact-item">
               <strong>Email</strong>
-              <a href="mailto:hello@vanasatvik.com">hello@vanasatvik.com</a>
+              <a href="mailto:hello@vanasattvik.com">hello@vanasattvik.com</a>
             </div>
             <div className="contact-item">
               <strong>Phone</strong>
@@ -72,7 +72,7 @@ function Contact({ onSend }) {
           <img
             className="contact-page-logo"
             src="/images/logo.jpg"
-            alt="Vana Satvik"
+            alt="Vana Sattvik"
           />
         </div>
 

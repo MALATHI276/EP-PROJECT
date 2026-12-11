@@ -64,7 +64,7 @@ function AdminRegister({ onRegister, onGoToLogin, onBack }) {
         </button>
 
         <p className="auth-eyebrow">
-          VANA SATVIK ADMINISTRATION
+          VANA SATTVIK ADMINISTRATION
         </p>
 
         <h1>Admin Registration</h1>
@@ -120,12 +120,16 @@ function AdminRegister({ onRegister, onGoToLogin, onBack }) {
             type="password"
             value={details.password}
             onChange={handleChange}
-            placeholder="Minimum 8 characters"
+            placeholder="Create a password"
             minLength="8"
             required
             aria-invalid={Boolean(errors.password)}
-            aria-describedby="admin-register-password-error"
+            aria-describedby="admin-register-password-error admin-register-password-hint"
           />
+          <p className="field-hint" id="admin-register-password-hint">
+            Must be at least 8 characters and include 1 uppercase letter, 1
+            lowercase letter, 1 number and 1 special character.
+          </p>
           <FieldError id="admin-register-password-error" message={errors.password} />
 
           <label>Confirm Password</label>

@@ -7,7 +7,7 @@ function Home({ product, onViewProduct }) {
     <>
       <section className="hero" id="home">
         <div className="hero-content">
-          <p className="hero-tagline">PURE • NATURAL • SATVIK</p>
+          <p className="hero-tagline">PURE • NATURAL • SATTVIK</p>
           <h1>
             Pure Moringa.
             <br />
@@ -32,14 +32,14 @@ function Home({ product, onViewProduct }) {
         <div className="hero-image">
           <img
             src="/images/moringa-front.jpg"
-            alt="Vana Satvik Moringa Product"
+            alt="Vana Sattvik Moringa Product"
           />
         </div>
       </section>
 
       <section className="why-section" id="benefits">
         <div className="section-heading">
-          <p>THE VANA SATVIK DIFFERENCE</p>
+          <p>THE VANA SATTVIK DIFFERENCE</p>
           <h2>Simple. Natural. Thoughtful.</h2>
           <div className="heading-line"></div>
         </div>
@@ -80,25 +80,25 @@ function Home({ product, onViewProduct }) {
           <div className="product-photo">
             <img
               src="/images/moringa-front.jpg"
-              alt="Vana Satvik product front"
+              alt="Vana Sattvik product front"
             />
           </div>
           <div className="product-photo">
             <img
               src="/images/moringa-back.jpg"
-              alt="Vana Satvik product back"
+              alt="Vana Sattvik product back"
             />
           </div>
         </div>
         <div className="product-info">
           <p className="product-label">OUR PRODUCT</p>
           <h2>
-            Vana Satvik
+            Vana Sattvik
             <br />
             Moringa
           </h2>
           <p className="product-description">
-            Discover the goodness of moringa with Vana Satvik —
+            Discover the goodness of moringa with Vana Sattvik —
             thoughtfully presented for your everyday routine.
           </p>
           <div className="product-details">
@@ -131,7 +131,7 @@ function Home({ product, onViewProduct }) {
         <div className="nutrition-image">
           <img
             src="/images/nutrition.jpg"
-            alt="Vana Satvik nutritional information"
+            alt="Vana Sattvik nutritional information"
           />
         </div>
         <div className="nutrition-content">
@@ -144,7 +144,7 @@ function Home({ product, onViewProduct }) {
           <p>
             We believe in keeping things clear and transparent.
             Explore the nutritional information of our Vana
-            Satvik product.
+            Sattvik product.
           </p>
           <button
             className="nutrition-button"
@@ -164,7 +164,7 @@ function Home({ product, onViewProduct }) {
             Made for you.
           </h2>
           <p>
-            At Vana Satvik, we believe that nature offers simple
+            At Vana Sattvik, we believe that nature offers simple
             ingredients with incredible potential.
           </p>
           <p>
@@ -174,7 +174,7 @@ function Home({ product, onViewProduct }) {
           </p>
         </div>
         <div className="about-logo">
-          <img src="/images/logo.jpg" alt="Vana Satvik logo" />
+          <img src="/images/logo.jpg" alt="Vana Sattvik logo" />
         </div>
       </section>
 
@@ -183,13 +183,13 @@ function Home({ product, onViewProduct }) {
           <p className="contact-label">GET IN TOUCH</p>
           <h2>Let's stay connected.</h2>
           <p>
-            Have a question about Vana Satvik? We'd love to hear
+            Have a question about Vana Sattvik? We'd love to hear
             from you.
           </p>
           <div className="contact-details">
             <div className="contact-item">
               <strong>Email</strong>
-              <span>hello@vanasatvik.com</span>
+              <span>hello@vanasattvik.com</span>
             </div>
             <div className="contact-item">
               <strong>Phone</strong>
@@ -198,7 +198,7 @@ function Home({ product, onViewProduct }) {
           </div>
         </div>
         <div className="contact-logo">
-          <img src="/images/logo.jpg" alt="Vana Satvik" />
+          <img src="/images/logo.jpg" alt="Vana Sattvik" />
         </div>
       </section>
     </>

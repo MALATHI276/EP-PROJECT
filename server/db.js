@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const serverDir = path.dirname(fileURLToPath(import.meta.url));
 
 const dbPath =
-  process.env.DB_PATH || path.join(serverDir, "data", "vana-satvik.db");
+  process.env.DB_PATH || path.join(serverDir, "data", "vana-sattvik.db");
 
 if (dbPath !== ":memory:") {
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
@@ -126,7 +126,7 @@ function seed() {
       `INSERT INTO products (name, description, price, weight, image)
        VALUES (?, ?, ?, ?, ?)`
     ).run(
-      "Vana Satvik Moringa Powder",
+      "Vana Sattvik Moringa Powder",
       "Pure, natural moringa powder. 100 g pack, carefully prepared for your everyday routine.",
       300,
       "100 g",
@@ -145,8 +145,8 @@ function seed() {
       `INSERT INTO users (role, full_name, email, phone, password_hash)
        VALUES ('admin', ?, ?, '', ?)`
     ).run(
-      "Vana Satvik Administrator",
-      process.env.SEED_ADMIN_EMAIL || "admin@vanasatvik.com",
+      "Vana Sattvik Administrator",
+      process.env.SEED_ADMIN_EMAIL || "admin@vanasattvik.com",
       bcrypt.hashSync(process.env.SEED_ADMIN_PASSWORD || "Admin123!", 10)
     );
   }

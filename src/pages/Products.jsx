@@ -5,7 +5,7 @@ function Products({ products = [], onViewProduct }) {
   return (
     <section className="shop-products-page">
       <div className="shop-products-heading">
-        <p>VANA SATVIK COLLECTION</p>
+        <p>VANA SATTVIK COLLECTION</p>
         <h1>Our Products</h1>
         <span>Explore our thoughtfully prepared products.</span>
       </div>

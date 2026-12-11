@@ -6,7 +6,7 @@ function DeleteAccount({ onDelete }) {
   return (
     <section className="account-page">
       <div className="account-heading">
-        <p>VANA SATVIK</p>
+        <p>VANA SATTVIK</p>
         <h1>Delete My Account</h1>
         <span>Review this action before continuing.</span>
       </div>

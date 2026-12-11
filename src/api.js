@@ -1,8 +1,23 @@
-export const TOKEN_KEY = "vanaSatvikToken";
+export const TOKEN_KEY = "vanaSattvikToken";
 
-export const getToken = () => localStorage.getItem(TOKEN_KEY);
-export const setToken = (token) => localStorage.setItem(TOKEN_KEY, token);
-export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
+// Tokens live in sessionStorage so each browser tab keeps its own
+// independent login session. A one-time migration moves any token saved
+// by the previous localStorage implementation into this tab.
+const LEGACY_TOKEN_KEY = "vanaSattvikToken.localStorage";
+
+if (
+  typeof window !== "undefined" &&
+  !sessionStorage.getItem(TOKEN_KEY) &&
+  localStorage.getItem(TOKEN_KEY)
+) {
+  sessionStorage.setItem(TOKEN_KEY, localStorage.getItem(TOKEN_KEY));
+  localStorage.setItem(LEGACY_TOKEN_KEY, localStorage.getItem(TOKEN_KEY));
+  localStorage.removeItem(TOKEN_KEY);
+}
+
+export const getToken = () => sessionStorage.getItem(TOKEN_KEY);
+export const setToken = (token) => sessionStorage.setItem(TOKEN_KEY, token);
+export const clearToken = () => sessionStorage.removeItem(TOKEN_KEY);
 
 async function request(path, { method = "GET", body } = {}) {
   const token = getToken();
@@ -20,7 +35,7 @@ async function request(path, { method = "GET", body } = {}) {
     });
   } catch {
     throw new Error(
-      "Unable to reach the Vana Satvik server. Please check your connection and try again."
+      "Unable to reach the Vana Sattvik server. Please check your connection and try again."
     );
   }
 
@@ -113,6 +128,8 @@ export const api = {
       request(`/admin/messages/${messageId}`, { method: "DELETE" }),
     getOrders: async () =>
       (await request("/admin/orders")).orders.map(normalizeOrder),
+    deleteOrder: (orderId) =>
+      request(`/admin/orders/${orderId}`, { method: "DELETE" }),
     getPaymentProof: async (orderId) =>
       (await request(`/admin/orders/${orderId}/proof`)).paymentProof,
     verifyPayment: async (orderId) =>
@@ -142,6 +159,11 @@ export const api = {
       (await request("/admin/customers")).customers.map(normalizeUser),
     deleteCustomer: (customerId) =>
       request(`/admin/customers/${customerId}`, { method: "DELETE" }),
+    getAdmins: async () =>
+      (await request("/admin/admins")).admins.map(normalizeUser),
+    deleteAdmin: (adminId) =>
+      request(`/admin/admins/${adminId}`, { method: "DELETE" }),
+    deleteOwnAccount: () => request("/admin/account", { method: "DELETE" }),
     createProduct: async (product) =>
       (await request("/products", { method: "POST", body: product })).product,
     updateProduct: async (product) =>

@@ -12,7 +12,7 @@ import {
   useParams,
 } from "react-router-dom";
 
-import { api, clearToken, getToken, setToken, TOKEN_KEY } from "./api";
+import { api, clearToken, getToken, setToken } from "./api";
 import "./SitePages.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -42,7 +42,7 @@ import Addresses from "./pages/Addresses";
 const INITIAL_PRODUCTS = [
   {
     id: 1,
-    name: "Vana Satvik Moringa Powder",
+    name: "Vana Sattvik Moringa Powder",
     description:
       "Pure, natural moringa powder. 100 g pack, carefully prepared for your everyday routine.",
     price: 300,
@@ -133,6 +133,7 @@ function App() {
   const [currentOrderId, setCurrentOrderId] = useState(null);
 
   const [customers, setCustomers] = useState([]);
+  const [admins, setAdmins] = useState([]);
   const [products, setProducts] = useState(INITIAL_PRODUCTS);
 
   const [loggedInCustomer, setLoggedInCustomer] = useState(null);
@@ -141,7 +142,7 @@ function App() {
   const [sessionChecked, setSessionChecked] = useState(() => !getToken());
 
   useEffect(() => {
-    document.title = `Vana Satvik | ${getPageTitle(location.pathname)}`;
+    document.title = `Vana Sattvik | ${getPageTitle(location.pathname)}`;
   }, [location.pathname]);
 
   useEffect(() => {
@@ -171,17 +172,20 @@ function App() {
   };
 
   const loadAdminData = async () => {
-    const [allOrders, allCustomers, allProducts, allMessages] = await Promise.all([
-      api.admin.getOrders(),
-      api.admin.getCustomers(),
-      api.getProducts(),
-      api.admin.getMessages(),
-    ]);
+    const [allOrders, allCustomers, allProducts, allMessages, allAdmins] =
+      await Promise.all([
+        api.admin.getOrders(),
+        api.admin.getCustomers(),
+        api.getProducts(),
+        api.admin.getMessages(),
+        api.admin.getAdmins(),
+      ]);
 
     setOrders(allOrders);
     setCustomers(allCustomers);
     setProducts(allProducts);
     setMessages(allMessages);
+    setAdmins(allAdmins);
   };
 
   const resetSessionState = () => {
@@ -191,6 +195,7 @@ function App() {
     setCartItems([]);
     setOrders([]);
     setCustomers([]);
+    setAdmins([]);
     setMessages([]);
     setBillingDetails(null);
     setCurrentOrderId(null);
@@ -237,17 +242,6 @@ function App() {
     const timer = setTimeout(() => setCartItems([]), 0);
     return () => clearTimeout(timer);
   }, [location.pathname]);
-
-  useEffect(() => {
-    const handleStorage = (event) => {
-      if (event.key === TOKEN_KEY) {
-        window.location.reload();
-      }
-    };
-
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
-  }, []);
 
   const moringaProduct =
     products.find((product) => product.id === 1) ||
@@ -551,6 +545,27 @@ function App() {
     }
   };
 
+  // ADMIN: DELETE ORDER
+  const handleAdminDeleteOrder = async (orderId) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this order? This cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await api.admin.deleteOrder(orderId);
+      setOrders((previous) =>
+        previous.filter((order) => order.id !== orderId)
+      );
+      setCurrentOrderId((previous) =>
+        previous === orderId ? null : previous
+      );
+    } catch (error) {
+      alert(error.message);
+    }
+  };
+
   // ADMIN: DELETE CUSTOMER
   const handleAdminDeleteCustomer = async (customerId) => {
     const customer = customers.find((item) => item.id === customerId);
@@ -575,6 +590,48 @@ function App() {
     } catch (error) {
       alert(error.message);
     }
+  };
+
+  // ADMIN: DELETE ADMIN ACCOUNT
+  const handleAdminDeleteAdmin = async (adminId) => {
+    const admin = admins.find((item) => item.id === adminId);
+    if (!admin) return;
+
+    const confirmed = window.confirm(
+      `Delete the administrator account for ${admin.fullName}? This cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await api.admin.deleteAdmin(adminId);
+      setAdmins((previous) =>
+        previous.filter((item) => item.id !== adminId)
+      );
+    } catch (error) {
+      alert(error.message);
+    }
+  };
+
+  // ADMIN: DELETE OWN ACCOUNT
+  const handleAdminDeleteAccount = async () => {
+    const confirmed = window.confirm(
+      "Delete your administrator account? You will be logged out and will no longer be able to access the admin dashboard."
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await api.admin.deleteOwnAccount();
+    } catch (error) {
+      alert(error.message);
+      return;
+    }
+
+    resetSessionState();
+
+    alert("Your administrator account has been deleted.");
+    navigate("/welcome");
   };
 
   // ADMIN: ADD PRODUCT
@@ -744,13 +801,17 @@ function App() {
             <AdminDashboard
               orders={orders}
               customers={customers}
+              admins={admins}
               products={products}
               messages={messages}
               onVerifyPayment={handleVerifyPayment}
               onLoadPaymentProof={handleLoadPaymentProof}
               onRejectPayment={handleRejectPayment}
               onUpdateStatus={handleUpdateOrderStatus}
+              onDeleteOrder={handleAdminDeleteOrder}
               onDeleteCustomer={handleAdminDeleteCustomer}
+              onDeleteAdmin={handleAdminDeleteAdmin}
+              onDeleteAccount={handleAdminDeleteAccount}
               onAddProduct={handleAddProduct}
               onUpdateProduct={handleUpdateProduct}
               onDeleteProduct={handleDeleteProduct}

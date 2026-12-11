@@ -52,7 +52,7 @@ function Profile({ customer, onSave }) {
   return (
     <section className="account-page">
       <div className="account-heading">
-        <p>VANA SATVIK</p>
+        <p>VANA SATTVIK</p>
         <h1>My Profile</h1>
         <span>View and update your personal information.</span>
       </div>

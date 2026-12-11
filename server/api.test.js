@@ -33,8 +33,8 @@ const customer = {
   fullName: "Test Customer",
   email: "Customer@Example.com",
   phone: "9876543210",
-  password: "Password1",
-  confirmPassword: "Password1",
+  password: "Password1!",
+  confirmPassword: "Password1!",
 };
 
 const billingDetails = {
@@ -53,7 +53,7 @@ const paymentProof = {
   dataUrl: `data:image/png;base64,${Buffer.from("fake image").toString("base64")}`,
 };
 
-describe("Vana Satvik API", () => {
+describe("Vana Sattvik API", () => {
   let customerToken;
   let adminToken;
   let orderId;
@@ -62,7 +62,7 @@ describe("Vana Satvik API", () => {
     const list = await request("GET", "/products");
     assert.equal(list.status, 200);
     assert.equal(list.data.products.length, 1);
-    assert.equal(list.data.products[0].name, "Vana Satvik Moringa Powder");
+    assert.equal(list.data.products[0].name, "Vana Sattvik Moringa Powder");
     assert.equal(list.data.products[0].price, 300);
 
     const single = await request("GET", "/products/1");
@@ -258,7 +258,7 @@ describe("Vana Satvik API", () => {
     assert.equal(badCode.status, 403);
 
     const login = await request("POST", "/auth/admin/login", {
-      body: { email: "admin@vanasatvik.com", password: "Admin123!" },
+      body: { email: "admin@vanasattvik.com", password: "Admin123!" },
     });
     assert.equal(login.status, 200);
     adminToken = login.data.token;
@@ -329,6 +329,73 @@ describe("Vana Satvik API", () => {
 
     const customers = await request("GET", "/admin/customers", { token: adminToken });
     assert.equal(customers.data.customers.length, 1);
+
+    const admins = await request("GET", "/admin/admins", { token: adminToken });
+    assert.equal(admins.data.admins.length, 1);
+
+    const selfDelete = await request(
+      "DELETE",
+      `/admin/admins/${admins.data.admins[0].id}`,
+      { token: adminToken }
+    );
+    assert.equal(selfDelete.status, 400);
+
+    const missingAdmin = await request("DELETE", "/admin/admins/9999", {
+      token: adminToken,
+    });
+    assert.equal(missingAdmin.status, 404);
+
+    const selfService = await request("DELETE", "/admin/account", {
+      token: adminToken,
+    });
+    assert.equal(selfService.status, 400);
+
+    await request("POST", "/cart", {
+      token: customerToken,
+      body: { productId: 1, quantity: 1 },
+    });
+    const second = await request("POST", "/orders", {
+      token: customerToken,
+      body: {
+        billingDetails,
+        utrNumber: "UTRDEL",
+        paymentProof,
+        expectedTotal: 300,
+      },
+    });
+    assert.equal(second.status, 201);
+    const deleteTarget = second.data.order.id;
+
+    assert.equal(
+      (await request("DELETE", `/admin/orders/${deleteTarget}`, { token: customerToken }))
+        .status,
+      403
+    );
+    assert.equal(
+      (await request("DELETE", `/orders/${deleteTarget}`, { token: customerToken }))
+        .status,
+      404
+    );
+    assert.equal(
+      (await request("DELETE", `/admin/orders/${deleteTarget}`)).status,
+      401
+    );
+
+    assert.equal(
+      (await request("DELETE", `/admin/orders/${deleteTarget}`, { token: adminToken }))
+        .status,
+      200
+    );
+
+    const remaining = await request("GET", "/admin/orders", { token: adminToken });
+    assert.ok(!remaining.data.orders.some((order) => order.id === deleteTarget));
+    assert.equal(remaining.data.orders.length, 1);
+
+    assert.equal(
+      (await request("DELETE", `/admin/orders/${deleteTarget}`, { token: adminToken }))
+        .status,
+      404
+    );
   });
 
   test("deletes a customer account but keeps anonymised orders", async () => {
@@ -370,7 +437,7 @@ describe("Vana Satvik API", () => {
     assert.equal(sent.status, 201);
 
     const adminLogin = await request("POST", "/auth/admin/login", {
-      body: { email: "admin@vanasatvik.com", password: "Admin123!" },
+      body: { email: "admin@vanasattvik.com", password: "Admin123!" },
     });
     const token = adminLogin.data.token;
 
@@ -404,7 +471,7 @@ describe("Vana Satvik API", () => {
 
     for (let attempt = 0; attempt < 12; attempt += 1) {
       const response = await request("POST", "/auth/admin/login", {
-        body: { email: "admin@vanasatvik.com", password: "WrongPass1" },
+        body: { email: "admin@vanasattvik.com", password: "WrongPass1" },
       });
       statuses.push(response.status);
     }
@@ -413,7 +480,7 @@ describe("Vana Satvik API", () => {
     assert.equal(statuses.at(-1), 429);
 
     const blocked = await request("POST", "/auth/admin/login", {
-      body: { email: "admin@vanasatvik.com", password: "Admin123!" },
+      body: { email: "admin@vanasattvik.com", password: "Admin123!" },
     });
     assert.equal(blocked.status, 429);
   });

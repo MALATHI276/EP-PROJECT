@@ -45,7 +45,7 @@ function Login({ onLogin, onGoToRegister, onBack, notice = "" }) {
           ← Choose account type
         </button>
 
-        <p className="auth-brand">VANA SATVIK</p>
+        <p className="auth-brand">VANA SATTVIK</p>
         <h1>Customer Login</h1>
         <p className="auth-subtitle">
           Welcome back! Please login to continue.

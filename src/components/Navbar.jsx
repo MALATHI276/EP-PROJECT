@@ -48,7 +48,7 @@ function Navbar({ cartCount, loggedInCustomer, onLogout }) {
 
       <nav className="navbar" aria-label="Main navigation">
         <Link className="navbar-logo" to="/" onClick={closeMenus}>
-          <img src="/images/logo.jpg" alt="Vana Satvik" />
+          <img src="/images/logo.jpg" alt="Vana Sattvik" />
         </Link>
 
         <div

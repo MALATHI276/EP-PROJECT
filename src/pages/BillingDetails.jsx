@@ -172,7 +172,7 @@ function BillingDetails({ onContinue, cartTotal, customer, addresses = [] }) {
   return (
     <section className="billing-page">
       <div className="billing-heading">
-        <p>VANA SATVIK</p>
+        <p>VANA SATTVIK</p>
         <h1>Billing &amp; Delivery Details</h1>
         <span>Please enter your details for delivery.</span>
       </div>

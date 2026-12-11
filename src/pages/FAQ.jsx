@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const FAQS = [
   {
-    question: "What is Vana Satvik Moringa Powder?",
+    question: "What is Vana Sattvik Moringa Powder?",
     answer:
       "Pure, natural moringa powder in a 100 g pack, carefully prepared for your everyday routine. You can see the current price and details on the Products page.",
   },
@@ -52,9 +52,9 @@ function FAQ() {
   return (
     <>
       <section className="site-page-heading">
-        <p>VANA SATVIK</p>
+        <p>VANA SATTVIK</p>
         <h1>Frequently Asked Questions</h1>
-        <span>Answers to common questions about shopping with Vana Satvik.</span>
+        <span>Answers to common questions about shopping with Vana Sattvik.</span>
       </section>
 
       <section className="faq-page">

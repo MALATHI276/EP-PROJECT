@@ -14,14 +14,14 @@ function Cart({
   return (
     <section className="cart-page">
       <div className="cart-heading">
-        <p>VANA SATVIK</p>
+        <p>VANA SATTVIK</p>
         <h1>Your Shopping Cart</h1>
       </div>
 
       {cartItems.length === 0 ? (
         <div className="empty-cart">
           <h2>Your cart is empty!</h2>
-          <p>Discover the natural goodness of Vana Satvik.</p>
+          <p>Discover the natural goodness of Vana Sattvik.</p>
 
           <button onClick={onContinueShopping}>
             Explore Products

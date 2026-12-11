@@ -63,12 +63,12 @@ function Register({ onRegister, onGoToLogin }) {
           ← Back to Login
         </button>
 
-        <p className="auth-brand">VANA SATVIK</p>
+        <p className="auth-brand">VANA SATTVIK</p>
 
         <h1>Create Account</h1>
 
         <p className="auth-subtitle">
-          Register to enjoy shopping with Vana Satvik.
+          Register to enjoy shopping with Vana Sattvik.
         </p>
 
         <form onSubmit={handleSubmit} noValidate>
@@ -123,12 +123,16 @@ function Register({ onRegister, onGoToLogin }) {
             name="password"
             value={details.password}
             onChange={handleChange}
-            placeholder="Create a password (minimum 8 characters)"
+            placeholder="Create a password"
             minLength="8"
             required
             aria-invalid={Boolean(errors.password)}
-            aria-describedby="register-password-error"
+            aria-describedby="register-password-error register-password-hint"
           />
+          <p className="field-hint" id="register-password-hint">
+            Must be at least 8 characters and include 1 uppercase letter, 1
+            lowercase letter, 1 number and 1 special character.
+          </p>
           <FieldError id="register-password-error" message={errors.password} />
 
           <label htmlFor="confirmPassword">

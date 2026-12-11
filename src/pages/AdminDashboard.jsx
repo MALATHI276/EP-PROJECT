@@ -13,11 +13,15 @@ const ORDER_STATUSES = [
 function AdminDashboard({
   orders = [],
   customers = [],
+  admins = [],
   products = [],
   onVerifyPayment,
   onRejectPayment,
   onUpdateStatus,
+  onDeleteOrder,
   onDeleteCustomer,
+  onDeleteAdmin,
+  onDeleteAccount,
   onAddProduct,
   onUpdateProduct,
   onDeleteProduct,
@@ -150,14 +154,22 @@ function AdminDashboard({
     <div className="admin-dashboard">
       <header className="admin-header">
         <div>
-          <p className="admin-eyebrow">VANA SATVIK MANAGEMENT</p>
+          <p className="admin-eyebrow">VANA SATTVIK MANAGEMENT</p>
           <h1>Admin Dashboard</h1>
           <p>Manage your store, customers, orders and payments.</p>
         </div>
 
-        <button className="admin-logout" onClick={onLogout}>
-          Log out
-        </button>
+        <div className="admin-header-actions">
+          <button
+            className="admin-delete-button"
+            onClick={onDeleteAccount}
+          >
+            Delete my account
+          </button>
+          <button className="admin-logout" onClick={onLogout}>
+            Log out
+          </button>
+        </div>
       </header>
 
       <nav className="admin-tabs">
@@ -166,6 +178,7 @@ function AdminDashboard({
           ["orders", "Orders"],
           ["payments", "Payments"],
           ["customers", "Customers"],
+          ["admins", "Admins"],
           ["products", "Products"],
           ["messages", `Messages (${messages.length})`],
         ].map(([tab, label]) => (
@@ -370,6 +383,13 @@ function AdminDashboard({
                         )}
                       </select>
                     </label>
+                    <button
+                      type="button"
+                      className="admin-delete-button"
+                      onClick={() => onDeleteOrder(order.id)}
+                    >
+                      Delete order
+                    </button>
                   </div>
                 </article>
               ))}
@@ -586,6 +606,49 @@ function AdminDashboard({
         </section>
       )}
 
+      {activeTab === "admins" && (
+        <section className="admin-content">
+          <div className="admin-section-title">
+            <h2>Administrator Accounts</h2>
+            <p>Manage administrator access to this dashboard.</p>
+          </div>
+
+          {admins.length === 0 ? (
+            <p className="admin-empty">No administrator accounts found.</p>
+          ) : (
+            <div className="admin-table-wrap">
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {admins.map((admin) => (
+                    <tr key={admin.id}>
+                      <td>{admin.fullName}</td>
+                      <td>{admin.email}</td>
+                      <td>{admin.phone || "—"}</td>
+                      <td>
+                        <button
+                          className="admin-delete-button"
+                          onClick={() => onDeleteAdmin(admin.id)}
+                        >
+                          Delete account
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      )}
+
       {activeTab === "messages" && (
         <section className="admin-content">
           <div className="admin-section-title">
@@ -773,8 +836,8 @@ function AdminDashboard({
       )}
 
       <footer className="admin-footer">
-        <span>Vana Satvik Admin Panel</span>
-        <span>Frontend demonstration</span>
+        <span>Vana Sattvik Admin Panel</span>
+        <span>Store management</span>
       </footer>
     </div>
   );

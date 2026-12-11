@@ -23,7 +23,7 @@ function About() {
   return (
     <>
       <section className="site-page-heading">
-        <p>VANA SATVIK</p>
+        <p>VANA SATTVIK</p>
         <h1>About Us</h1>
         <span>Rooted in nature. Made for you.</span>
       </section>
@@ -37,7 +37,7 @@ function About() {
             Made for you.
           </h2>
           <p>
-            At Vana Satvik, we believe that nature offers simple ingredients
+            At Vana Sattvik, we believe that nature offers simple ingredients
             with incredible potential.
           </p>
           <p>
@@ -46,13 +46,13 @@ function About() {
           </p>
         </div>
         <div className="about-logo">
-          <img src="/images/logo.jpg" alt="Vana Satvik logo" />
+          <img src="/images/logo.jpg" alt="Vana Sattvik logo" />
         </div>
       </section>
 
       <section className="why-section">
         <div className="section-heading">
-          <p>THE VANA SATVIK DIFFERENCE</p>
+          <p>THE VANA SATTVIK DIFFERENCE</p>
           <h2>Simple. Natural. Thoughtful.</h2>
           <div className="heading-line"></div>
         </div>
@@ -67,9 +67,9 @@ function About() {
       </section>
 
       <section className="site-cta">
-        <h2>Discover Vana Satvik Moringa</h2>
+        <h2>Discover Vana Sattvik Moringa</h2>
         <p>
-          Discover the goodness of moringa with Vana Satvik — thoughtfully
+          Discover the goodness of moringa with Vana Sattvik — thoughtfully
           presented for your everyday routine.
         </p>
         <div className="site-cta-actions">

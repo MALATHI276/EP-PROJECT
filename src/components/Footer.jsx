@@ -4,7 +4,7 @@ function Footer({ loggedInCustomer, onLogout }) {
   return (
     <footer className="footer">
       <div className="footer-logo">
-        <img src="/images/logo.jpg" alt="Vana Satvik" />
+        <img src="/images/logo.jpg" alt="Vana Sattvik" />
       </div>
       <nav className="footer-links" aria-label="Footer navigation">
         <Link to="/">Home</Link>
@@ -21,7 +21,7 @@ function Footer({ loggedInCustomer, onLogout }) {
           <Link to="/welcome">Login</Link>
         )}
       </nav>
-      <p>© 2026 Vana Satvik. All rights reserved.</p>
+      <p>© 2026 Vana Sattvik. All rights reserved.</p>
     </footer>
   );
 }

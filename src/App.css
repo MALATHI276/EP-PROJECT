@@ -1155,7 +1155,7 @@ a {
 
 
 /* =========================================================
-   VANA SATVIK - POLISHED SHOPPING EXPERIENCE
+   VANA SATTVIK - POLISHED SHOPPING EXPERIENCE
    Added styles for navigation buttons, product pages and cart
 ========================================================= */
 
@@ -1976,6 +1976,13 @@ a:focus-visible {
   font-size: 14px;
 }
 
+.field-hint {
+  margin: -6px 0 0;
+  color: #7a8672;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
 /* =========================================
    ADMIN DASHBOARD
 ========================================= */
@@ -2021,6 +2028,21 @@ a:focus-visible {
   padding: 12px 20px;
   background: #e8d9b9;
   color: #244f32;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.admin-header-actions .admin-delete-button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
   font-weight: 700;
   cursor: pointer;
 }

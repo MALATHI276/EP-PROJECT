@@ -3,7 +3,7 @@ function RoleSelection({ onSelectCustomer, onSelectAdmin }) {
   return (
     <section className="role-selection-page">
       <div className="role-selection-card">
-        <p className="role-brand">VANA SATVIK</p>
+        <p className="role-brand">VANA SATTVIK</p>
 
         <h1>Welcome</h1>
         <p className="role-subtitle">

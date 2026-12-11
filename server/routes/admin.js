@@ -39,6 +39,17 @@ router.get("/orders/:id/proof", (req, res) => {
   res.json({ paymentProof });
 });
 
+router.delete("/orders/:id", (req, res) => {
+  const order = findOrderOr404(req.params.id);
+
+  db.transaction(() => {
+    db.prepare("DELETE FROM order_items WHERE order_id = ?").run(order.id);
+    db.prepare("DELETE FROM orders WHERE id = ?").run(order.id);
+  })();
+
+  res.json({ message: "Order deleted." });
+});
+
 router.patch("/orders/:id/verify", (req, res) => {
   const order = findOrderOr404(req.params.id);
 
@@ -145,6 +156,55 @@ router.delete("/customers/:id", (req, res) => {
 
   deleteCustomer(customerId);
   res.json({ message: "Customer deleted." });
+});
+
+router.delete("/account", (req, res) => {
+  const adminCount = db
+    .prepare("SELECT COUNT(*) AS count FROM users WHERE role = 'admin'")
+    .get().count;
+
+  if (adminCount <= 1) {
+    throw new HttpError(400, "Cannot delete the last administrator account.");
+  }
+
+  db.prepare("DELETE FROM users WHERE id = ?").run(req.user.id);
+  res.json({ message: "Your administrator account has been deleted." });
+});
+
+router.get("/admins", (req, res) => {
+  const admins = db
+    .prepare("SELECT * FROM users WHERE role = 'admin' ORDER BY id")
+    .all()
+    .map(toUser);
+
+  res.json({ admins });
+});
+
+router.delete("/admins/:id", (req, res) => {
+  const adminId = validate.id(req.params.id, "Admin ID");
+
+  if (adminId === req.user.id) {
+    throw new HttpError(400, "You cannot delete your own administrator account.");
+  }
+
+  const admin = db
+    .prepare("SELECT id FROM users WHERE id = ? AND role = 'admin'")
+    .get(adminId);
+
+  if (!admin) {
+    throw new HttpError(404, "Administrator account not found.");
+  }
+
+  const adminCount = db
+    .prepare("SELECT COUNT(*) AS count FROM users WHERE role = 'admin'")
+    .get().count;
+
+  if (adminCount <= 1) {
+    throw new HttpError(400, "Cannot delete the last administrator account.");
+  }
+
+  db.prepare("DELETE FROM users WHERE id = ?").run(adminId);
+  res.json({ message: "Administrator account deleted." });
 });
 
 export default router;

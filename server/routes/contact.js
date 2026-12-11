@@ -13,7 +13,7 @@ router.post("/", contactRateLimit(), (req, res) => {
   ).run(name, email, phone, message);
 
   res.status(201).json({
-    message: "Thank you for contacting Vana Satvik. We will get back to you soon.",
+    message: "Thank you for contacting Vana Sattvik. We will get back to you soon.",
   });
 });
 

@@ -7,7 +7,7 @@ function OrderSubmitted({ onViewOrders, onGoHome }) {
           ✓
         </div>
 
-        <p className="billing-label">VANA SATVIK</p>
+        <p className="billing-label">VANA SATTVIK</p>
 
         <h1>Payment Proof Submitted!</h1>
 

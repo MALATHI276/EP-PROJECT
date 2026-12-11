@@ -41,7 +41,7 @@ function AdminLogin({ onLogin, onBack, onGoToRegister }) {
           ← Back
         </button>
 
-        <p className="auth-eyebrow">VANA SATVIK ADMINISTRATION</p>
+        <p className="auth-eyebrow">VANA SATTVIK ADMINISTRATION</p>
         <h1>Administrator Login</h1>
         <p>Sign in to manage your store.</p>
 

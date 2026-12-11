@@ -26,6 +26,14 @@ export const rules = {
     if (new TextEncoder().encode(value).length > 72) {
       return "Password is too long. Use 72 bytes or fewer.";
     }
+    if (
+      !/[A-Z]/.test(value) ||
+      !/[a-z]/.test(value) ||
+      !/\d/.test(value) ||
+      !/[^A-Za-z0-9]/.test(value)
+    ) {
+      return "Password must include at least 1 uppercase letter, 1 lowercase letter, 1 number and 1 special character.";
+    }
     return "";
   },
   minLength: (label, length) => (value) => {

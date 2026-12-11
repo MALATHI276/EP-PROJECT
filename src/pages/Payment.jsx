@@ -78,7 +78,7 @@ function Payment({ cartTotal, onSubmitProof, onBack }) {
   return (
     <section className="billing-page payment-page">
       <div className="billing-heading">
-        <p>VANA SATVIK</p>
+        <p>VANA SATTVIK</p>
         <h1>Complete Your Payment</h1>
         <span>Submit your payment details for verification.</span>
       </div>
@@ -92,7 +92,7 @@ function Payment({ cartTotal, onSubmitProof, onBack }) {
         <div className="payment-instructions">
           <h2>Bank / UPI payment details</h2>
           <p>
-            Use the official Vana Satvik payment details provided by the
+            Use the official Vana Sattvik payment details provided by the
             store administrator.
           </p>
 
