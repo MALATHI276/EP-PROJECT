@@ -81,6 +81,10 @@ export const api = {
   },
   me: async () => normalizeUser((await request("/auth/me")).user),
   logout: () => request("/auth/logout", { method: "POST" }),
+  forgotPassword: (details) =>
+    request("/auth/forgot-password", { method: "POST", body: details }),
+  resetPassword: (details) =>
+    request("/auth/reset-password", { method: "POST", body: details }),
 
   getProducts: async () => (await request("/products")).products,
   getProduct: async (id) => (await request(`/products/${id}`)).product,

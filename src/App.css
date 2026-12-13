@@ -1963,12 +1963,14 @@ a:focus-visible {
   text-align: center;
 }
 
-.auth-switch button {
+.auth-switch button,
+.auth-switch a {
   background: none;
   border: none;
   color: #526f3e;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .auth-error {

@@ -36,6 +36,7 @@ import Login from "./pages/Login";
 import AdminLogin from "./pages/AdminLogin";
 import AdminRegister from "./pages/AdminRegister";
 import RoleSelection from "./pages/RoleSelection";
+import ForgotPassword from "./pages/ForgotPassword";
 import Profile from "./pages/Profile";
 import Addresses from "./pages/Addresses";
 
@@ -59,6 +60,8 @@ const PAGE_TITLES = {
   "/faq": "FAQ",
   "/welcome": "Welcome",
   "/login": "Customer Login",
+  "/forgot-password": "Reset Password",
+  "/admin/forgot-password": "Reset Administrator Password",
   "/register": "Create Account",
   "/admin/login": "Administrator Login",
   "/admin/register": "Administrator Registration",
@@ -765,6 +768,26 @@ function App() {
               onBack={() => navigate("/welcome")}
             />
           )
+        }
+      />
+
+      <Route
+        path="/forgot-password"
+        element={
+          <ForgotPassword
+            role="customer"
+            onBack={() => navigate("/login")}
+          />
+        }
+      />
+
+      <Route
+        path="/admin/forgot-password"
+        element={
+          <ForgotPassword
+            role="admin"
+            onBack={() => navigate("/admin/login")}
+          />
         }
       />
 

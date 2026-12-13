@@ -4,6 +4,7 @@ import { after, before, describe, test } from "node:test";
 process.env.DB_PATH = ":memory:";
 
 const { default: app } = await import("./app.js");
+const { lastSentOtp } = await import("./otpDelivery.js");
 
 let server;
 let baseUrl;
@@ -464,6 +465,101 @@ describe("Vana Sattvik API", () => {
       assert.equal((await request("POST", "/contact", { body: message })).status, 201);
     }
     assert.equal((await request("POST", "/contact", { body: message })).status, 429);
+  });
+
+  test("resets a password with an emailed OTP code", async () => {
+    const resetUser = {
+      fullName: "Reset User",
+      email: "reset@example.com",
+      phone: "9000000099",
+      password: "OldPass1!",
+      confirmPassword: "OldPass1!",
+    };
+    assert.equal(
+      (await request("POST", "/auth/register", { body: resetUser })).status,
+      201
+    );
+
+    const unknown = await request("POST", "/auth/forgot-password", {
+      body: { email: "nobody@example.com", role: "customer" },
+    });
+    assert.equal(unknown.status, 200);
+
+    const requested = await request("POST", "/auth/forgot-password", {
+      body: { email: "reset@example.com", role: "customer" },
+    });
+    assert.equal(requested.status, 200);
+    assert.equal(lastSentOtp.email, "reset@example.com");
+    assert.match(lastSentOtp.otp, /^\d{6}$/);
+
+    const wrongCode = await request("POST", "/auth/reset-password", {
+      body: {
+        email: "reset@example.com",
+        role: "customer",
+        otp: "000000" === lastSentOtp.otp ? "000001" : "000000",
+        password: "NewPass1!",
+        confirmPassword: "NewPass1!",
+      },
+    });
+    assert.equal(wrongCode.status, 400);
+
+    const weakPassword = await request("POST", "/auth/reset-password", {
+      body: {
+        email: "reset@example.com",
+        role: "customer",
+        otp: lastSentOtp.otp,
+        password: "weak",
+        confirmPassword: "weak",
+      },
+    });
+    assert.equal(weakPassword.status, 400);
+
+    const mismatch = await request("POST", "/auth/reset-password", {
+      body: {
+        email: "reset@example.com",
+        role: "customer",
+        otp: lastSentOtp.otp,
+        password: "NewPass1!",
+        confirmPassword: "Different1!",
+      },
+    });
+    assert.equal(mismatch.status, 400);
+
+    const reset = await request("POST", "/auth/reset-password", {
+      body: {
+        email: "reset@example.com",
+        role: "customer",
+        otp: lastSentOtp.otp,
+        password: "NewPass1!",
+        confirmPassword: "NewPass1!",
+      },
+    });
+    assert.equal(reset.status, 200);
+
+    assert.equal(
+      (
+        await request("POST", "/auth/login", {
+          body: { email: "reset@example.com", password: "OldPass1!" },
+        })
+      ).status,
+      401
+    );
+
+    const login = await request("POST", "/auth/login", {
+      body: { email: "reset@example.com", password: "NewPass1!" },
+    });
+    assert.equal(login.status, 200);
+
+    const reused = await request("POST", "/auth/reset-password", {
+      body: {
+        email: "reset@example.com",
+        role: "customer",
+        otp: lastSentOtp.otp,
+        password: "Another1!",
+        confirmPassword: "Another1!",
+      },
+    });
+    assert.equal(reused.status, 400);
   });
 
   test("rate limits repeated failed logins", async () => {

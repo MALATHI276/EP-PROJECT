@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import FieldError from "../components/FieldError";
 import { focusFirstError, rules, validate } from "../formValidation";
 
@@ -76,6 +77,10 @@ function AdminLogin({ onLogin, onBack, onGoToRegister }) {
           <button type="submit" className="auth-submit-button">
             Login
           </button>
+
+          <p className="auth-switch">
+            <Link to="/admin/forgot-password">Forgot password?</Link>
+          </p>
         </form>
 
         <p className="auth-switch">
